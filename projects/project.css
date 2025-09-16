@@ -1,0 +1,161 @@
+/* Reset all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body as flex container */
+body {
+    display: flex;          /* sidebar + main content side by side */
+    min-height: 100vh;      /* full viewport height */
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* Sidebar navigation on the left */
+nav {
+    width: 30%;             /* sidebar takes 30% of width */
+    min-width: 200px;       /* ensure minimum width */
+    background-color: grey;
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* stack links vertically */
+}
+
+/* Remove default list styles */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;                /* take full height of nav */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* align links at top */
+}
+
+nav li {
+    margin-bottom: 20px;    /* spacing between links */
+}
+
+nav a {
+    display: block;        
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 30px;
+    padding: 10px 0;
+}
+
+/* Right side content */
+div { 
+    flex: 1;                /* take remaining horizontal space */
+    display: flex;
+    flex-direction: column; /* stack header, main, footer vertically */
+    width: 70%;             
+}
+
+/* Header styling */
+header {
+    background-color: aquamarine;
+    padding: 20px;
+    text-align: center;       /* aligned left for large screens */
+    font-size: 30px;
+}
+
+/* Main section styling */
+main {
+    flex: 1;                /* take remaining vertical space */
+    background-color: wheat;
+    padding: 20px;
+    font-size: 20px;
+}
+
+/* Footer styling */
+footer {
+    background-color: #ddd;
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* Remove spacing inside headings and paragraphs */
+header h1, header p, main p, main h1 {
+    margin: 0;
+    padding: 0;
+}
+
+/* Calculator styling */
+.calculator {
+    background-color: aqua;
+    padding: 40px;
+    max-width: 400px;
+    border-radius: 20px;
+    margin: 30px auto;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.calculator .inputs input {
+    width: 200px;
+    height: 40px;
+    font-size: 20px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.buttons button {
+    padding: 10px;
+    font-size: calc(16px + 0.5vw);
+    border-radius: 10px;
+    background-color: green;
+    color: #fff;
+}
+
+.output {
+    text-align: center;
+}
+
+/* Responsive adjustments */
+
+/* Screens smaller than 1000px: main fills width */
+@media (max-width: 1000px) {
+    main {
+        width: 100%;
+    }
+}
+
+/* Screens smaller than 750px: nav horizontal and content centered */
+@media (max-width: 750px) {
+    body {
+        flex-direction: column;  /* stack nav on top */
+    }
+
+    nav {
+        width: 100%;
+        min-width: auto;
+        flex-direction: row;     /* horizontal links */
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    nav li {
+        margin-bottom: 0;
+    }
+
+    header, main, footer {
+        text-align: center;      /* center content */
+    }
+}
+
+
